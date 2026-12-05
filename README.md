@@ -1,1 +1,28 @@
-# blender
+# Blender 三维建模练习
+
+| 项目 | 预览 | 脚本 | 模型文件 |
+|---|---|---|---|
+| 1 低多边形小树林 | ![](renders/01_lowpoly_trees.png) | [scripts/01_lowpoly_trees.py](scripts/01_lowpoly_trees.py) | [models/01_lowpoly_trees.blend](models/01_lowpoly_trees.blend) |
+| 2 马克杯 | ![](renders/02_mug.png) | [scripts/02_mug.py](scripts/02_mug.py) | [models/02_mug.blend](models/02_mug.blend) |
+| 3 国际象棋 | ![](renders/03_chess.png) | [scripts/03_chess.py](scripts/03_chess.py) | [models/03_chess.blend](models/03_chess.blend) |
+| 4 木桌和椅子 | ![](renders/04_table_chair.png) | [scripts/04_table_chair.py](scripts/04_table_chair.py) | [models/04_table_chair.blend](models/04_table_chair.blend) |
+
+入门项目清单见 [docs/blender-beginner-projects.md](docs/blender-beginner-projects.md)。
+
+## 两种用法
+
+**方法一：直接打开模型**
+下载 `models/` 里的 `.blend` 文件，用 Blender 打开即可（用 Blender 5.3 生成，建议用 5.x 版本打开）。按 `F12` 渲染。
+
+**方法二：自己运行脚本生成（推荐，可以改参数）**
+1. 打开 Blender，切到顶部的 **Scripting（脚本）** 工作区。
+2. 在文本编辑器里点「新建」，把 `scripts/` 里某个 `.py` 文件的全部内容粘贴进去。
+3. 点 ▶「运行脚本」。⚠️ 脚本会**清空当前场景**。
+4. 回到 Layout 工作区查看，按 `F12` 渲染。
+
+## 怎么用这些脚本学习
+
+- 脚本里的注释说明了每一步对应的手动操作（螺旋修改器、镜像、倒角、布尔……）。
+- 运行后在右侧「修改器」面板里能看到每个修改器，试着改参数观察变化。
+- 改脚本里的数字（尺寸、颜色、数量）再运行一次，比如把马克杯截面改高，或者把树的数量改成 30。
+- 熟悉以后，试着**不用脚本**，手动把同一个模型做一遍。
