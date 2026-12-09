@@ -9,6 +9,8 @@
 
 入门项目清单见 [docs/blender-beginner-projects.md](docs/blender-beginner-projects.md)。
 
+地名科普短视频：[佛山古地名提示词包](docs/foshan-placename-animation-prompts.md) · [开平地名由来脚本](docs/kaiping-placename-script.md)
+
 ## 两种用法
 
 **方法一：直接打开模型**
