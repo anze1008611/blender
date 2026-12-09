@@ -8,6 +8,17 @@
   const CX = W / 2;
   const STAMP_Y = SAFE.y + 360; // where the big calligraphy lands (upper-middle, clear of the platform UI)
 
+  // ---------- the clay dioramas (rendered in Blender, clay/scenes.py) ----------
+  const IMG = {};
+  const CLAY = ['hook', 'tunfield', 'edict', 'cangcheng', 'chikan', 'sanbu', 'y1993', 'towers'];
+  const bg = (ctx, k) => ctx.drawImage(IMG[k], 0, 0, W, H);
+  // a cover-fit crop of a diorama into a cw x ch box, centred on (fx, fy) of the image, zoomed z
+  function crop(c, k, cw, ch, fx = 0.5, fy = 0.5, z = 1) {
+    const img = IMG[k], s = Math.max(cw / img.width, ch / img.height) * z;
+    const w = img.width * s, h = img.height * s;
+    c.drawImage(img, clamp(cw / 2 - fx * w, cw - w, 0), clamp(ch / 2 - fy * h, ch - h, 0), w, h);
+  }
+
   // ---------- scenery shared by several shots ----------
   function dawn(ctx, t, { sunY = 640, tone = 0 } = {}) {
     A.paper(ctx, tone);
@@ -28,15 +39,13 @@
 
   // ---------- shots ----------
   function hook(ctx, t, s) {
-    dawn(ctx, t);
-    ground(ctx, 1240);
-    A.stockade(ctx, CX, 1260, 1.15, t);
-    A.mist(ctx, t * 1.5, 1250, 5, 0.45);
+    bg(ctx, 'hook');
     // series title until the stamp
     const a = clamp((t - 0.3) / 0.5) * clamp((ev.tun - t) / 0.3);
-    if (a > 0) G.text(ctx, '开平 · 地名溯源', CX, SAFE.y + 70, { size: 64, fam: SERIF, weight: 700, color: P.ink, align: 'center', alpha: a, boil: 0.1 });
+    if (a > 0) G.text(ctx, '开平 · 地名溯源', CX, SAFE.y + 70, { size: 64, fam: SERIF, weight: 700, color: P.ink, align: 'center', alpha: a, stroke: 'rgba(248,236,212,0.9)', strokeW: 10, boil: 0.1 });
     A.stamp(ctx, '屯', CX, STAMP_Y - 10, t, ev.tun, { size: 380, seal: '开平' });
   }
+
 
   function mapIntro(ctx, t, s) {
     A.mapBase(ctx, t, { county: 0 });
@@ -56,43 +65,17 @@
   }
 
   function tunField(ctx, t, s) {
-    dawn(ctx, t, { sunY: 560 });
-    // the stockade far off on the hill
-    A.stockade(ctx, 760, 1010, 0.42, t, { flag: '屯', people: false });
-    A.paddies(ctx, 1020, H, t);
-    // farmers and a patrol
-    A.person(ctx, 210, 1300, 1.15, { pose: 'bend', t, seed: 1 });
-    A.person(ctx, 470, 1380, 1.25, { pose: 'bend', t, seed: 2, face: -1 });
-    A.person(ctx, 880, 1290, 1.1, { pose: 'bend', t, seed: 3 });
-    const walk = (t - ev.tunfield) * 40;
-    A.person(ctx, 120 + walk, 1140, 0.8, { pose: 'spear', t, seed: 4 });
-    A.person(ctx, 60 + walk, 1145, 0.8, { pose: 'spear', t, seed: 5 });
+    bg(ctx, 'tunfield');
     A.stamp(ctx, '开平屯', CX, STAMP_Y + 60, t, ev.kpTun, { size: 230, sub: '明 · 万历年间', seal: '屯' });
   }
 
+
   function edict(ctx, t, s) {
-    A.paper(ctx, -0.08);
-    A.ridge(ctx, 1500, 300, 21, { alpha: 0.12 });
-    // a scroll unrolling from the centre
-    const k = ease.inOutCubic(clamp((t - ev.qing) / 1.0));
-    const w = lerp(60, 920, k), h = 1000, y = 420;
-    ctx.save();
-    ctx.shadowColor = 'rgba(40,30,20,0.35)'; ctx.shadowBlur = 30;
-    ctx.fillStyle = '#EFE2C2'; ctx.fillRect(CX - w / 2, y, w, h);
-    ctx.restore();
-    ctx.fillStyle = '#C9A45E'; ctx.fillRect(CX - w / 2, y + 30, w, 14); ctx.fillRect(CX - w / 2, y + h - 44, w, 14);
-    // faint columns of writing
-    ctx.save(); ctx.beginPath(); ctx.rect(CX - w / 2, y, w, h); ctx.clip();
-    ctx.strokeStyle = 'rgba(60,44,30,0.28)'; ctx.lineWidth = 7; ctx.lineCap = 'round';
-    for (let c = 0; c < 14; c++) {
-      const x = CX + 380 - c * 58;
-      for (let r = 0; r < 12; r++) { if (U.hash(c, r) < 0.18) continue; const yy = y + 90 + r * 70; ctx.beginPath(); ctx.moveTo(x - 14, yy); ctx.lineTo(x + 12 * U.hash(c, r, 1), yy + 30); ctx.stroke(); }
-    }
-    ctx.restore();
-    for (const sx of [-1, 1]) { ctx.fillStyle = '#5A3A22'; ctx.fillRect(CX + sx * w / 2 - 20, y - 30, 40, h + 60); ctx.fillStyle = P.gold; ctx.fillRect(CX + sx * w / 2 - 26, y - 44, 52, 22); ctx.fillRect(CX + sx * w / 2 - 26, y + h + 22, 52, 22); }
-    A.stamp(ctx, '顺治六年', CX, 940, t, ev.shunzhi, { size: 190, sub: '清 · 公元 1649 年', subSize: 58, seal: '立县' });
-    G.text(ctx, '七十多年后', CX, SAFE.y + 80, { size: 60, fam: CAL, weight: 400, color: P.ink2, align: 'center', alpha: clamp((t - ev.qing) / 0.4) * clamp((ev.shunzhi - t) / 0.3 + 1), boil: 0.1 });
+    bg(ctx, 'edict');
+    A.stamp(ctx, '顺治六年', CX, STAMP_Y + 20, t, ev.shunzhi, { size: 190, sub: '清 · 公元 1649 年', subSize: 58, seal: '立县' });
+    G.text(ctx, '七十多年后', CX, SAFE.y + 80, { size: 60, fam: CAL, weight: 400, color: P.ink2, align: 'center', alpha: clamp((t - ev.qing) / 0.4) * clamp((ev.shunzhi - t) / 0.3 + 1), stroke: 'rgba(248,236,212,0.9)', strokeW: 10, boil: 0.1 });
   }
+
 
   function piecesMap(ctx, t, s) {
     const merged = clamp((t - ev.merge) / 0.5);
@@ -131,18 +114,12 @@
   }
 
   function cangcheng(ctx, t, s) {
-    dawn(ctx, t, { sunY: 700, tone: -0.02 });
-    ground(ctx, 1200, '#A99068');
-    A.walledTown(ctx, CX, 980, 1000, 240, t, { label: '苍城' });
-    // trees
-    for (const [x, y, r] of [[80, 1230, 90], [990, 1240, 100], [180, 1290, 70]]) {
-      ctx.fillStyle = 'rgba(60,80,55,0.85)'; ctx.beginPath(); ctx.arc(x, y - r, r, 0, Math.PI * 2); ctx.arc(x + r * 0.6, y - r * 0.6, r * 0.7, 0, Math.PI * 2); ctx.fill();
-      ctx.fillStyle = P.ink2; ctx.fillRect(x - 8, y - r * 0.4, 16, r * 0.5);
-    }
+    bg(ctx, 'cangcheng');
     const yearsK = clamp((t - ev.y300) / 1.3);
     const yr = Math.round(lerp(1649, 1949, ease.inOutCubic(yearsK)));
     A.stamp(ctx, '苍城', CX, STAMP_Y, t, ev.cangcheng, { size: 240, sub: yearsK > 0 ? `1649 → ${yr}` : '第一个县城', subSize: 60 });
   }
+
 
   function eastMap(ctx, t, s) {
     A.mapBase(ctx, t, { county: 1 });
@@ -155,25 +132,17 @@
   }
 
   function chikanScene(ctx, t, s) {
-    A.paper(ctx, -0.02);
-    A.sun(ctx, 260, 620, 60, 'rgba(200,110,70,0.5)');
-    A.ridge(ctx, 960, 220, 31, { alpha: 0.2 });
-    // the red earth bank, flushing redder on 「红土」
+    bg(ctx, 'chikan');
+    // 「红土」: the bank flushes redder and gets its label
     const redK = clamp((t - ev.red) / 0.4);
-    const bank = G.tint(P.earth, 0.12 - 0.12 * redK);
-    ctx.fillStyle = bank;
-    ctx.beginPath(); ctx.moveTo(0, 1170); for (let x = 0; x <= W; x += 30) ctx.lineTo(x, 1170 + 14 * U.noise1(x * 0.02, 3)); ctx.lineTo(W, 1300); ctx.lineTo(0, 1300); ctx.closePath(); ctx.fill();
-    ctx.strokeStyle = 'rgba(80,30,20,0.35)'; ctx.lineWidth = 2;
-    for (let i = 0; i < 30; i++) { const x = U.hash(41, i) * W, y = 1190 + U.hash(42, i) * 90; ctx.beginPath(); ctx.moveTo(x, y); ctx.lineTo(x + 30, y + 4); ctx.stroke(); }
-    A.qilouRow(ctx, -40, 1175, 7, t, { seed: 5, s: 1 });
-    A.water(ctx, 1290, H - 1290, t, { seed: 4 });
-    A.boat(ctx, 300, 1390, 1.2, t, 1);
-    A.boat(ctx, 820, 1470, 0.9, t, 2);
-    if (redK > 0) G.text(ctx, '红土', 860, 1255, { size: 62, fam: CAL, weight: 400, color: P.white, align: 'center', alpha: redK, stroke: P.redDark, strokeW: 8, boil: 0.1 });
-    // 墈 explained: 「墈，就是土坎」
+    if (redK > 0) {
+      ctx.save(); ctx.globalCompositeOperation = 'multiply'; ctx.fillStyle = `rgba(220,120,95,${0.35 * redK})`; ctx.fillRect(0, 1240, W, 330); ctx.restore();
+      G.text(ctx, '红土', 820, 1420, { size: 72, fam: CAL, weight: 400, color: P.white, align: 'center', alpha: redK, stroke: P.redDark, strokeW: 9, boil: 0.1 });
+    }
     const tuK = clamp((t - ev.tu) / 0.3);
     A.stamp(ctx, '赤墈', CX, STAMP_Y, t, ev.kan, { size: 250, sub: tuK > 0 ? '墈 ＝ 土坎' : '赤坎 · 原来的写法', subSize: tuK > 0 ? 70 : 56, seal: '原名' });
   }
+
 
   function downMap(ctx, t, s) {
     A.mapBase(ctx, t, { county: 1 });
@@ -196,26 +165,11 @@
     { name: '荻海', at: 'dihai', x: 830, y: 1240, box: [640, 1020, 380, 460] },
   ];
   function sanbuAerial(ctx, t, s) {
-    A.paper(ctx, -0.04);
-    ctx.fillStyle = 'rgba(110,139,107,0.22)'; ctx.fillRect(0, 0, W, H);
-    // rooftop clusters in each region
-    REGIONS.forEach((r, ri) => {
+    bg(ctx, 'sanbu');
+    REGIONS.forEach((r) => {
       const lit = clamp((t - ev[r.at]) / 0.3) * clamp((ev[r.at] + 1.2 - t) / 0.5 + 0.35);
-      if (lit > 0) { ctx.fillStyle = `rgba(201,154,59,${0.35 * lit})`; ctx.fillRect(...r.box); }
-      for (let i = 0; i < 26; i++) {
-        const x = r.box[0] + 30 + U.hash(ri, i) * (r.box[2] - 90), y = r.box[1] + 30 + U.hash(ri, i, 1) * (r.box[3] - 80);
-        const w = 40 + U.hash(ri, i, 2) * 40, h = 26 + U.hash(ri, i, 3) * 24;
-        ctx.fillStyle = U.hash(ri, i, 4) > 0.5 ? '#8E7A63' : '#7A6550'; ctx.fillRect(x, y, w, h);
-        ctx.fillStyle = 'rgba(40,30,20,0.35)'; ctx.fillRect(x, y + h * 0.45, w, 3);
-      }
+      if (lit > 0) { ctx.fillStyle = `rgba(240,196,90,${0.3 * lit})`; ctx.fillRect(...r.box); }
     });
-    A.riverPath(ctx, RIVER_MAIN, 120, P.waterDark); A.riverPath(ctx, RIVER_MAIN, 90, P.water);
-    A.riverPath(ctx, RIVER_TRIB, 70, P.waterDark); A.riverPath(ctx, RIVER_TRIB, 50, P.water);
-    // ferries
-    for (const [x0, y0, x1, y1, sd] of [[300, 870, 330, 990, 1], [760, 900, 780, 1020, 2], [480, 1150, 640, 1170, 3]]) {
-      const u = 0.5 + 0.5 * Math.sin(t * 0.6 + sd * 2);
-      A.boat(ctx, lerp(x0, x1, u), lerp(y0, y1, u), 0.35, t, sd);
-    }
     G.text(ctx, '潭江', 950, 900, { size: 46, fam: SERIF, weight: 700, color: P.white, align: 'center', stroke: P.waterDark, strokeW: 6, boil: 0.1 });
     for (const r of REGIONS) {
       const a = t - ev[r.at];
@@ -230,42 +184,26 @@
   }
 
   function y1993(ctx, t, s) {
-    A.paper(ctx, -0.03);
-    // a modern skyline in ink, with the river and a bridge
-    for (let i = 0; i < 16; i++) {
-      const x = -40 + i * 75, h = 180 + U.hash(i, 77) * 420, w = 60 + U.hash(i, 78) * 40;
-      ctx.fillStyle = `rgba(70,62,52,${0.35 + 0.35 * U.hash(i, 79)})`; ctx.fillRect(x, 1180 - h, w, h);
-      ctx.fillStyle = 'rgba(242,231,204,0.35)';
-      for (let f = 0; f < h / 40 - 1; f++) for (let k = 0; k < 3; k++) if (U.hash(i, f, k) > 0.45) ctx.fillRect(x + 8 + k * (w - 16) / 3, 1180 - h + 16 + f * 40, (w - 16) / 3 - 8, 16);
-    }
-    A.qilouRow(ctx, -20, 1190, 8, t, { seed: 9, s: 0.7 });
-    A.water(ctx, 1190, H - 1190, t, { seed: 7 });
-    ctx.strokeStyle = P.ink2; ctx.lineWidth = 10; ctx.beginPath(); ctx.moveTo(0, 1290); ctx.quadraticCurveTo(CX, 1200, W, 1290); ctx.stroke();
-    for (let x = 60; x < W; x += 120) { ctx.lineWidth = 6; ctx.beginPath(); ctx.moveTo(x, 1290 - 90 * Math.sin(Math.PI * x / W) + 10); ctx.lineTo(x, 1380); ctx.stroke(); }
+    bg(ctx, 'y1993');
     A.stamp(ctx, '1993', CX, STAMP_Y + 40, t, ev.y1993, { size: 260, sub: t >= ev.city ? '撤县设市' : ' ', subSize: 90 });
   }
 
+
   const TOWERS = [[170, 1250, 430, 2], [400, 1210, 520, 3], [640, 1240, 470, 4], [860, 1220, 400, 5], [980, 1300, 330, 6]];
   function towersScene(ctx, t, s, { dim = 0 } = {}) {
-    A.paper(ctx, -0.02);
-    const g = ctx.createLinearGradient(0, 0, 0, 1200);
-    g.addColorStop(0, 'rgba(212,150,110,0.45)'); g.addColorStop(1, 'rgba(233,219,187,0)');
-    ctx.fillStyle = g; ctx.fillRect(0, 0, W, 1200);
-    A.sun(ctx, 820, 760, 80, 'rgba(210,110,70,0.55)');
-    A.ridge(ctx, 1080, 240, 51, { alpha: 0.2 });
-    A.ridge(ctx, 1180, 160, 52, { alpha: 0.32 });
-    A.mist(ctx, t, 1150, 9, 0.5);
-    // the towers rise one by one on 「一座座」
-    TOWERS.forEach(([x, y, h, sd], i) => {
-      const t0 = S.towerRise[i];
-      const k = t < ev.qiao + 0.01 ? 0 : t >= ev.y2007 ? 1 : ease.outBack(clamp((t - t0) / 0.45), 1.2);
-      // a village of low houses at each foot
-      for (let j = -1; j <= 1; j++) { ctx.fillStyle = 'rgba(80,70,58,0.8)'; ctx.fillRect(x + j * 70 - 30, y - 50, 60, 50); A.roof(ctx, x + j * 70, y - 50, 90, 26, { color: P.ink2 }); }
-      A.diaolou(ctx, x, y, h, { seed: sd, grow: k });
+    bg(ctx, 'towers');
+    // 「一座座」: a warm glow passes over the towers one by one
+    S.towerRise.forEach((t0, i) => {
+      const k = clamp((t - t0) / 0.25) * clamp((t0 + 0.9 - t) / 0.6);
+      if (k <= 0) return;
+      const x = [135, 450, 765, 990, 600][i];
+      const g = ctx.createRadialGradient(x, 820, 0, x, 820, 280);
+      g.addColorStop(0, `rgba(255,225,160,${0.45 * k})`); g.addColorStop(1, 'rgba(255,225,160,0)');
+      ctx.fillStyle = g; ctx.fillRect(x - 260, 300, 520, 900);
     });
-    A.paddies(ctx, 1260, H, t, { seed: 8 });
     if (dim > 0) { ctx.fillStyle = `rgba(30,24,18,${0.45 * dim})`; ctx.fillRect(0, 0, W, H); }
   }
+
   function qiaoxiang(ctx, t, s) {
     towersScene(ctx, t, s);
     A.stamp(ctx, '侨乡', CX, STAMP_Y - 40, t, ev.qiao + 0.5, { size: 220, sub: '华侨回乡盖碉楼', out: ev.towers - 0.1 });
@@ -293,22 +231,14 @@
     A.paper(ctx, -0.05);
     A.ridge(ctx, 1500, 260, 61, { alpha: 0.14 });
     const w = 410, h = 470, x0 = CX - w - 20, x1 = CX + 20, y0 = SAFE.y + 60, y1 = y0 + h + 40;
-    card(ctx, x0, y0, w, h, t, ev.r1, '一个屯', (c, cw, ch) => { c.fillStyle = '#E6D3AE'; c.fillRect(0, 0, cw, ch); A.stockade(c, cw / 2, ch - 10, 0.5, t, { flag: '屯', people: false }); });
+    card(ctx, x0, y0, w, h, t, ev.r1, '一个屯', (c, cw, ch) => crop(c, 'hook', cw, ch, 0.42, 0.55, 1.5));
     card(ctx, x1, y0, w, h, t, ev.r2, '三个县城', (c, cw, ch) => {
       c.fillStyle = '#E6D3AE'; c.fillRect(0, 0, cw, ch);
       ['苍城', '赤坎', '三埠'].forEach((n, i) => { const px = 70 + i * 135, py = 250 - (i % 2) * 40; c.fillStyle = P.red; c.beginPath(); c.arc(px, py, 18, 0, Math.PI * 2); c.fill(); G.text(c, n, px, py - 34, { size: 44, fam: CAL, weight: 400, color: P.ink, align: 'center', boil: 0.1 }); });
       A.mapArrow(c, [[70, 250], [205, 210], [340, 250]], 1, { lw: 6 });
     });
-    card(ctx, x0, y1, w, h, t, ev.r3, '三个埠头', (c, cw, ch) => {
-      c.fillStyle = 'rgba(110,139,107,0.4)'; c.fillRect(0, 0, cw, ch);
-      A.riverPath(c, [[-20, 150], [120, 170], [205, 160], [300, 180], [440, 150]], 46, P.water);
-      A.riverPath(c, [[205, 160], [215, 260], [200, 380]], 30, P.water);
-      [['长沙', 205, 90], ['新昌', 95, 300], ['荻海', 310, 300]].forEach(([n, x, y]) => G.text(c, n, x, y, { size: 46, fam: CAL, weight: 400, color: P.ink, align: 'center', boil: 0.1 }));
-    });
-    card(ctx, x1, y1, w, h, t, ev.r4, '上千座碉楼', (c, cw, ch) => {
-      c.fillStyle = '#E8CDAA'; c.fillRect(0, 0, cw, ch);
-      A.diaolou(c, 110, ch, 250, { seed: 2 }); A.diaolou(c, 220, ch, 310, { seed: 3 }); A.diaolou(c, 320, ch, 230, { seed: 4 });
-    });
+    card(ctx, x0, y1, w, h, t, ev.r3, '三个埠头', (c, cw, ch) => crop(c, 'sanbu', cw, ch, 0.5, 0.52, 1.6));
+    card(ctx, x1, y1, w, h, t, ev.r4, '上千座碉楼', (c, cw, ch) => crop(c, 'towers', cw, ch, 0.55, 0.4, 1.5));
   }
 
   function ending(ctx, t, s) {
@@ -378,6 +308,7 @@
       await Studio.loadFont('MaShanZheng', 'assets/fonts/MaShanZheng.woff2', '400');
       await Studio.loadFont('NotoSerifSC', 'assets/fonts/NotoSerifSC-700.woff2', '700');
       await Studio.loadFont('NotoSerifSC', 'assets/fonts/NotoSerifSC-400.woff2', '400');
+      for (const k of CLAY) IMG[k] = await Studio.loadImage(`assets/clay/${k}.png`);
     },
     draw(ctx, t) {
       film(ctx, t);
@@ -388,6 +319,6 @@
       }
       captions(ctx, t);
     },
-    post: { paper: 0.55, vignette: 0.4, grain: 0.07 },
+    post: { paper: 0.22, vignette: 0.35, grain: 0.05 },
   });
 })();

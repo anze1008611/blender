@@ -11,6 +11,8 @@
 
 地名科普短视频：[佛山古地名提示词包](docs/foshan-placename-animation-prompts.md) · [开平地名由来脚本](docs/kaiping-placename-script.md)
 
+开平地名动画：[水墨版 v1](videos/kaiping-v1-ink.mp4) · [黏土定格版 v2](videos/kaiping-v2-clay.mp4)。黏土场景由 `kaiping-placename-film/clay/scenes.py` 用 Blender 建模渲染（人物见 `clay/claychar.py`，用 metaball 捏出整块黏土身体），动画工程在 `kaiping-placename-film/`。
+
 ## 两种用法
 
 **方法一：直接打开模型**
