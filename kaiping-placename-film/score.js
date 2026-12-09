@@ -93,15 +93,15 @@
   // ---------- the stamps: big calligraphy pressed onto the screen on the spoken word ----------
   // each one gets a thud + wood tick in song.js and a pop + ink splash in film.js
   const stamps = [
-    { id: 'tun', t: ev.tun },
+    { id: 'tun', t: ev.tun - 0.04 }, // the spoken syllable starts 40 ms before its transcript time
     { id: 'kpTun', t: ev.kpTun },
     { id: 'shunzhi', t: ev.shunzhi },
     { id: 'kpCounty', t: ev.kpCounty },
-    { id: 'cangcheng', t: ev.cangcheng },
-    { id: 'kan', t: ev.kan },
-    { id: 'sanbu', t: ev.sanbu },
+    { id: 'cangcheng', t: ev.cangcheng - 0.03 }, // the spoken syllable starts 30 ms before its transcript time
+    { id: 'kan', t: ev.kan - 0.035 }, // the spoken syllable starts 35 ms before its transcript time
+    { id: 'sanbu', t: ev.sanbu - 0.025 }, // the spoken syllable starts 25 ms before its transcript time
     { id: 'wuhan', t: ev.wuhan },
-    { id: 'y1993', t: ev.y1993 },
+    { id: 'y1993', t: ev.y1993 - 0.06 }, // the spoken syllable starts 60 ms before its transcript time
     { id: 'heritage', t: ev.heritage },
   ];
   // map arrows: a pen-scratch while the route draws itself

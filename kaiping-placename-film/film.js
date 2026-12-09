@@ -2,6 +2,7 @@
 (function () {
   const U = globalThis.U, G = globalThis.G, S = globalThis.SCORE, Studio = globalThis.Studio, Shots = globalThis.Shots, A = globalThis.ART;
   const { ev } = S;
+  const ST = Object.fromEntries(S.stamps.map((x) => [x.id, x.t])); // stamp times (a hair ahead of the transcript where the syllable starts early)
   const { clamp, lerp, ease } = U;
   const W = G.W, H = G.H, SAFE = S.SAFE;
   const P = A.P, CAL = A.CAL, SERIF = A.SERIF;
@@ -51,7 +52,7 @@
     // series title until the stamp
     const a = clamp((t - 0.3) / 0.5) * clamp((ev.tun - t) / 0.3);
     if (a > 0) G.text(ctx, '开平 · 地名溯源', CX, SAFE.y + 70, { size: 64, fam: SERIF, weight: 700, color: P.ink, align: 'center', alpha: a, stroke: 'rgba(248,236,212,0.9)', strokeW: 10, boil: 0.1 });
-    A.stamp(ctx, '屯', CX, STAMP_Y - 10, t, ev.tun, { size: 380, seal: '开平' });
+    A.stamp(ctx, '屯', CX, STAMP_Y - 10, t, ST.tun, { size: 380, seal: '开平' });
   }
 
 
@@ -74,13 +75,13 @@
 
   function tunField(ctx, t, s) {
     bg(ctx, 'tunfield');
-    A.stamp(ctx, '开平屯', CX, STAMP_Y + 60, t, ev.kpTun, { size: 230, sub: '明 · 万历年间', seal: '屯' });
+    A.stamp(ctx, '开平屯', CX, STAMP_Y + 60, t, ST.kpTun, { size: 230, sub: '明 · 万历年间', seal: '屯' });
   }
 
 
   function edict(ctx, t, s) {
     bg(ctx, 'edict');
-    A.stamp(ctx, '顺治六年', CX, STAMP_Y + 20, t, ev.shunzhi, { size: 190, sub: '清 · 公元 1649 年', subSize: 58, seal: '立县' });
+    A.stamp(ctx, '顺治六年', CX, STAMP_Y + 20, t, ST.shunzhi, { size: 190, sub: '清 · 公元 1649 年', subSize: 58, seal: '立县' });
     G.text(ctx, '七十多年后', CX, SAFE.y + 80, { size: 60, fam: CAL, weight: 400, color: P.ink2, align: 'center', alpha: clamp((t - ev.qing) / 0.4) * clamp((ev.shunzhi - t) / 0.3 + 1), stroke: 'rgba(248,236,212,0.9)', strokeW: 10, boil: 0.1 });
   }
 
@@ -111,7 +112,7 @@
   function countyTitle(ctx, t, s) {
     A.mapBase(ctx, t, { county: 1, labels: { neighbours: true } });
     A.mapPoint(ctx, ...A.M.cangcheng, '开平屯', t, ev.seat + 0.3, { size: 52, dy: -46 });
-    A.stamp(ctx, '开平县', CX, STAMP_Y + 40, t, ev.kpCounty, { size: 240, sub: '县城设在开平屯', seal: '开平' });
+    A.stamp(ctx, '开平县', CX, STAMP_Y + 40, t, ST.kpCounty, { size: 240, sub: '县城设在开平屯', seal: '开平' });
   }
 
   function movesMap(ctx, t, s) {
@@ -125,7 +126,7 @@
     bg(ctx, 'cangcheng');
     const yearsK = clamp((t - ev.y300) / 1.3);
     const yr = Math.round(lerp(1649, 1949, ease.inOutCubic(yearsK)));
-    A.stamp(ctx, '苍城', CX, STAMP_Y, t, ev.cangcheng, { size: 240, sub: yearsK > 0 ? `1649 → ${yr}` : '第一个县城', subSize: 60 });
+    A.stamp(ctx, '苍城', CX, STAMP_Y, t, ST.cangcheng, { size: 240, sub: yearsK > 0 ? `1649 → ${yr}` : '第一个县城', subSize: 60 });
   }
 
 
@@ -145,10 +146,10 @@
     const redK = clamp((t - ev.red) / 0.4);
     if (redK > 0) {
       ctx.save(); ctx.globalCompositeOperation = 'multiply'; ctx.fillStyle = `rgba(220,120,95,${0.35 * redK})`; ctx.fillRect(0, 1240, W, 330); ctx.restore();
-      G.text(ctx, '红土', 820, 1420, { size: 72, fam: CAL, weight: 400, color: P.white, align: 'center', alpha: redK, stroke: P.redDark, strokeW: 9, boil: 0.1 });
+      G.text(ctx, '红土', 830, 1310, { size: 72, fam: CAL, weight: 400, color: P.white, align: 'center', alpha: redK, stroke: P.redDark, strokeW: 9, boil: 0.1 });
     }
     const tuK = clamp((t - ev.tu) / 0.3);
-    A.stamp(ctx, '赤墈', CX, STAMP_Y, t, ev.kan, { size: 250, sub: tuK > 0 ? '墈 ＝ 土坎' : '赤坎 · 原来的写法', subSize: tuK > 0 ? 70 : 56, seal: '原名' });
+    A.stamp(ctx, '赤墈', CX, STAMP_Y, t, ST.kan, { size: 250, sub: tuK > 0 ? '墈 ＝ 土坎' : '赤坎 · 原来的写法', subSize: tuK > 0 ? 70 : 56, seal: '原名' });
   }
 
 
@@ -161,7 +162,7 @@
     G.text(ctx, '顺江而下', 690, 1215, { size: 64, fam: CAL, weight: 400, color: P.red, align: 'center', alpha: clamp((t - ev.downWord) / 0.3), stroke: 'rgba(242,231,204,0.9)', strokeW: 8, boil: 0.1 });
     A.mapPoint(ctx, ...A.M.sanbu, '', t, ev.sanbu);
     G.text(ctx, '第二次搬家', CX, SAFE.y + 80, { size: 64, fam: CAL, weight: 400, color: P.redDark, align: 'center', alpha: clamp((t - ev.down) / 0.4), boil: 0.1 });
-    A.stamp(ctx, '三埠', CX, STAMP_Y + 20, t, ev.sanbu, { size: 240, sub: '县城迁到这里', seal: '县城' });
+    A.stamp(ctx, '三埠', CX, STAMP_Y + 20, t, ST.sanbu, { size: 240, sub: '县城迁到这里', seal: '县城' });
   }
 
   // 三埠 from above: the 潭江 and a tributary cut the town into three
@@ -188,12 +189,12 @@
       ctx.restore();
     }
     G.text(ctx, '潭江把三埠一分为三', CX, SAFE.y + 80, { size: 60, fam: CAL, weight: 400, color: P.ink2, align: 'center', alpha: clamp((t - ev.split) / 0.4) * clamp((ev.wuhan - t) / 0.3), boil: 0.1 });
-    A.stamp(ctx, '小武汉', CX, STAMP_Y - 70, t, ev.wuhan, { size: 210, sub: '像武汉三镇一样', seal: '三埠' });
+    A.stamp(ctx, '小武汉', CX, STAMP_Y - 70, t, ST.wuhan, { size: 210, sub: '像武汉三镇一样', seal: '三埠' });
   }
 
   function y1993(ctx, t, s) {
     bg(ctx, 'y1993');
-    A.stamp(ctx, '1993', CX, STAMP_Y + 40, t, ev.y1993, { size: 260, sub: t >= ev.city ? '撤县设市' : ' ', subSize: 90 });
+    A.stamp(ctx, '1993', CX, STAMP_Y + 40, t, ST.y1993, { size: 260, sub: t >= ev.city ? '撤县设市' : ' ', subSize: 90 });
   }
 
 
@@ -220,7 +221,7 @@
     towersScene(ctx, t, s, { dim: 1.6 * clamp((t - ev.y2007) / 0.6) });
     const a = clamp((t - ev.y2007) / 0.3);
     G.text(ctx, '2007', CX, STAMP_Y - 130, { size: 200, fam: CAL, weight: 400, color: P.goldLight, align: 'center', alpha: a, boil: 0.1 });
-    A.stamp(ctx, '世界文化遗产', CX, STAMP_Y + 60, t, ev.heritage, { size: 130, color: P.white, sub: '开平碉楼与村落', subSize: 62, subColor: P.goldLight, splash: 'dark' });
+    A.stamp(ctx, '世界文化遗产', CX, STAMP_Y + 60, t, ST.heritage, { size: 130, color: P.white, sub: '开平碉楼与村落', subSize: 62, subColor: P.goldLight, splash: 'dark' });
   }
 
   // ---------- recap: four cards ----------
