@@ -11,7 +11,15 @@
   // ---------- the clay dioramas (rendered in Blender, clay/scenes.py) ----------
   const IMG = {};
   const CLAY = ['hook', 'tunfield', 'edict', 'cangcheng', 'chikan', 'sanbu', 'y1993', 'towers'];
-  const bg = (ctx, k) => ctx.drawImage(IMG[k], 0, 0, W, H);
+  function bg(ctx, k) {
+    ctx.drawImage(IMG[k], 0, 0, W, H);
+    // a warm afternoon wash over the sky (the renders come out a little grey up top)
+    if (k === 'sanbu') return;
+    ctx.save(); ctx.globalCompositeOperation = 'soft-light';
+    const g = ctx.createLinearGradient(0, 0, 0, H * 0.6);
+    g.addColorStop(0, 'rgba(236,150,80,0.85)'); g.addColorStop(1, 'rgba(250,215,160,0)');
+    ctx.fillStyle = g; ctx.fillRect(0, 0, W, H * 0.6); ctx.restore();
+  }
   // a cover-fit crop of a diorama into a cw x ch box, centred on (fx, fy) of the image, zoomed z
   function crop(c, k, cw, ch, fx = 0.5, fy = 0.5, z = 1) {
     const img = IMG[k], s = Math.max(cw / img.width, ch / img.height) * z;
