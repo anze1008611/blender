@@ -7,7 +7,7 @@
 | 3 国际象棋 | ![](renders/03_chess.png) | [scripts/03_chess.py](scripts/03_chess.py) | [models/03_chess.blend](models/03_chess.blend) |
 | 4 木桌和椅子 | ![](renders/04_table_chair.png) | [scripts/04_table_chair.py](scripts/04_table_chair.py) | [models/04_table_chair.blend](models/04_table_chair.blend) |
 
-入门项目清单见 [docs/blender-beginner-projects.md](docs/blender-beginner-projects.md)。
+入门项目清单见 [docs/blender-beginner-projects.md](docs/blender-beginner-projects.md)。GitHub 上用 Claude 做三维动画的项目见 [docs/claude-3d-animation-projects.md](docs/claude-3d-animation-projects.md)。
 
 地名科普短视频：[佛山古地名提示词包](docs/foshan-placename-animation-prompts.md) · [开平地名由来脚本](docs/kaiping-placename-script.md)
 
