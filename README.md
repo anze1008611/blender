@@ -9,6 +9,16 @@
 
 入门项目清单见 [docs/blender-beginner-projects.md](docs/blender-beginner-projects.md)。GitHub 上用 Claude 做三维动画的项目见 [docs/claude-3d-animation-projects.md](docs/claude-3d-animation-projects.md)，在自己电脑上让 Claude 操作 Blender 见 [mcp-for-blender 安装使用步骤](docs/mcp-for-blender-guide.md)。
 
+## 逼真场景：岭南老茶楼靠窗一角
+
+| 主图 | 特写 | 全景 |
+|---|---|---|
+| ![](realistic-teahouse/renders/main.jpg) | ![](realistic-teahouse/renders/close.jpg) | ![](realistic-teahouse/renders/wide.jpg) |
+
+通过 mcp-for-blender 搭建，Cycles 渲染。[分步提示词](docs/mcp-realistic-teahouse-prompts.md) · [场景文件](realistic-teahouse/teahouse.blend) · [重建脚本](realistic-teahouse/build.py) · [素材来源](realistic-teahouse/ASSETS.md)
+
+## 视频
+
 地名科普短视频：[佛山古地名提示词包](docs/foshan-placename-animation-prompts.md) · [开平地名由来脚本](docs/kaiping-placename-script.md)
 
 开平地名动画：[水墨版 v1](videos/kaiping-v1-ink.mp4) · [黏土定格版 v2](videos/kaiping-v2-clay.mp4)。黏土场景由 `kaiping-placename-film/clay/scenes.py` 用 Blender 建模渲染（人物见 `clay/claychar.py`，用 metaball 捏出整块黏土身体），动画工程在 `kaiping-placename-film/`。

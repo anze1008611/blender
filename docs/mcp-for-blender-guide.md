@@ -142,6 +142,8 @@ Blender 和 Claude 都打开后，直接在 Claude 里用中文提要求，例�
 - 复杂要求分几步提，一次一件事，否则容易超时。
 - 让 Claude 每一步做完后用 `look` 看一眼再继续。
 
+完整例子见 [用 mcp-for-blender 做一个逼真的老茶楼](mcp-realistic-teahouse-prompts.md)。
+
 ## 常见问题
 
 | 问题 | 解决 |
@@ -165,4 +167,4 @@ Blender 和 Claude 都打开后，直接在 Claude 里用中文提要求，例�
 
 ## 和本仓库做法的区别
 
-本仓库是 Claude 在云端写 bpy 脚本、无界面渲染，你不用装 Blender，但不能实时看着改。mcp-for-blender 是 Claude 实时操作你本机的 Blender，你能边看边手动调整，更适合学习建模。两种方式可以搭配：用本仓库 `scripts/`、`kaiping-placename-film/clay/` 里的脚本，在你自己的 Blender 里打开 Scripting 面板运行，或者让 Claude 通过 mcp-for-blender 帮你修改它们。
+本仓库的大部分模型是 Claude 在云端写 bpy 脚本、无界面渲染的（老茶楼场景例外，它是在云端通过 mcp-for-blender 搭的），你不用装 Blender，但不能实时看着改。mcp-for-blender 是 Claude 实时操作你本机的 Blender，你能边看边手动调整，更适合学习建模。两种方式可以搭配：用本仓库 `scripts/`、`kaiping-placename-film/clay/` 里的脚本，在你自己的 Blender 里打开 Scripting 面板运行，或者让 Claude 通过 mcp-for-blender 帮你修改它们。
