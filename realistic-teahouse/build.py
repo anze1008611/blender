@@ -1102,7 +1102,7 @@ CAMS = {
     'main': dict(loc=(1.42, -1.72, 1.36), at=(-0.93, 0.95, 1.06), lens=31.5, fstop=3.2, focus=(TX, TY, 0.8), res=(1080, 1920)),
     'close': dict(loc=(-0.41, 0.00, 1.010), at=(TX + 0.080, TY - 0.05, 0.822), lens=64, fstop=5.0,
                   focus=(TX + .17, TY - .20, 0.79), res=(1080, 1350)),
-    'wide': dict(loc=(2.10, -2.60, 1.40), at=(-0.70, 1.05, 1.10), lens=29, fstop=4.0, focus=(TX, TY, 0.8), res=(1920, 1080)),
+    'wide': dict(loc=(2.36, -3.18, 1.50), at=(-0.24, 1.15, 0.93), lens=24, fstop=4.0, focus=(TX, TY, 0.8), res=(1920, 1080)),
 }
 
 
