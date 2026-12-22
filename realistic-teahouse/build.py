@@ -1154,6 +1154,20 @@ def build_all():
         globals()[s]()
 
 
+def editor_hint():
+    """在 Blender 的文本编辑器里点「运行脚本」时只弹出说明，不动当前场景。"""
+    lines = ('想看或修改老茶楼：文件 → 打开 → teahouse.blend',
+             '想从头重建：用命令行运行，命令见仓库 README「打开老茶楼」',
+             '当前场景没有被改动。')
+
+    def draw(self, _context):
+        for s in lines:
+            self.layout.label(text=s)
+
+    bpy.context.window_manager.popup_menu(draw, title='这个脚本不能在这里直接运行', icon='INFO')
+    print('\n'.join(('build.py：这个脚本不能在文本编辑器里直接运行。',) + lines))
+
+
 if __name__ == '__main__' and '--' in sys.argv:
     args = sys.argv[sys.argv.index('--') + 1:]
     for o in list(bpy.data.objects):
@@ -1163,3 +1177,5 @@ if __name__ == '__main__' and '--' in sys.argv:
         bpy.data.orphans_purge(do_recursive=True)
         bpy.ops.file.pack_all()
         bpy.ops.wm.save_as_mainfile(filepath=os.path.abspath(args[args.index('--out') + 1]), compress=True)
+elif __name__ == '__main__' and '__file__' in globals() and not bpy.app.background:
+    editor_hint()

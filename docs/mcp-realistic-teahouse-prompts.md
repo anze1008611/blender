@@ -15,7 +15,7 @@
 
 ## 捷径：直接得到同一个场景
 
-- **只想打开看：** 下载 [`realistic-teahouse/teahouse.blend`](../realistic-teahouse/teahouse.blend)（约 70 MB，贴图都在里面），用 Blender 5.3 打开，按 `F12` 渲染。
+- **只想打开看：** 下载 [`realistic-teahouse/teahouse.blend`](../realistic-teahouse/teahouse.blend)（约 70 MB，贴图都在里面），用 Blender 5.3 打开。看效果、换镜头、用显卡渲染的步骤见 [README 的「打开老茶楼」](../README.md#打开老茶楼)。
 - **想让 Claude 接着改：** 打开这个文件，连上 mcp-for-blender，然后直接说，例如：
   > 这是一个老茶楼场景。先用 get_scene_info 和 look 看一遍，再告诉我有哪些东西可以调整。先不要改。
 
